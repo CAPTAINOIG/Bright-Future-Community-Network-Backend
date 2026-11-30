@@ -19,6 +19,7 @@ const programRouter = require('./routes/program.route');
 const newsRouter = require('./routes/news.route');
 const createAdmin = require('./scripts/seedAdmin');
 const newsSchedulerService = require('./services/newsScheduler.service');
+const galleryRouter = require('./routes/gallery.route');
 
 const app = express();
 const server = http.createServer(app);
@@ -73,6 +74,7 @@ app.use('/api', eventRouter);
 app.use('/api', programRouter);
 app.use('/api', communityIdeaRouter);
 app.use('/api', newsRouter);
+app.use('/api', galleryRouter);
 app.use('/api/auth/', adminRouter);
 app.use('/api/dashboard', dashboardRouter);
 

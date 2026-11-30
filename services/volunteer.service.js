@@ -54,7 +54,7 @@ class VolunteerService {
     await activityModel.create({
       type: 'volunteer_applied',
       content: `New volunteer application: ${fullName}`,
-      performedBy: fullName,
+      performedBy: Admin,
       relatedId: volunteer._id,
     });
 

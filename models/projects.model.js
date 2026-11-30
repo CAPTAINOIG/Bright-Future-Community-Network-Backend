@@ -23,7 +23,7 @@ const projectSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['Education', 'HealthCare', 'Welfare', 'Community Development', 'Youth Empowerment', 'Women Empowerment', 'Environment', 'Infrastructure', 'Food', 'Shelter', 'Other'],
+    enum: ['Education', 'HealthCare', 'Welfare', 'Sport', 'Community Development', 'Youth Empowerment', 'Women Empowerment', 'Environment', 'Infrastructure', 'Food', 'Shelter', 'Other'],
     default: 'Other',
   },
   targetBeneficiaries: {
@@ -34,6 +34,10 @@ const projectSchema = new mongoose.Schema({
   projectLead: {
     type: String,
     trim: true,
+  },
+   images: {
+    type: [String],
+    default: []
   },
   progress: {
     type: Number,

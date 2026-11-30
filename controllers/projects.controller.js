@@ -3,7 +3,7 @@ const ResponseHandler = require("../utils/responseHandler");
 const asyncHandler = require("../utils/asyncHandler");
 
 const createProject = asyncHandler(async (req, res) => {
-    const result = await projectService.createProject(req.body);
+    const result = await projectService.createProject(req.body, req.files);
     return ResponseHandler.created(res, result, 'Project created successfully');
 });
 
@@ -18,7 +18,7 @@ const getProjectById = asyncHandler(async (req, res) => {
 });
 
 const updateProject = asyncHandler(async (req, res) => {
-    const result = await projectService.updateProject(req.params.id, req.body);
+    const result = await projectService.updateProject(req.params.id, req.body, req.files);
     return ResponseHandler.success(res, result, 'Project updated successfully');
 });
 

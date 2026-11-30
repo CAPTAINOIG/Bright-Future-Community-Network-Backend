@@ -12,7 +12,8 @@
     "dev": "node --watch server.js",
     "test": "jest --verbose --forceExit",
     "seed:admin": "node scripts/seedAdmin.js",
-    "seed:sources": "node scripts/seedNewsSources.js"
+    "seed:sources": "node scripts/seedNewsSources.js",
+    "seed:gallery": "node scripts/seedGallery.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

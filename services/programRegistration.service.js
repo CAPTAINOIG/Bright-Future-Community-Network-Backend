@@ -28,16 +28,18 @@ class ProgramRegistrationService {
       throw err;
     }
 
-    const { fullName, email, phone, community, consent } = registrationData;
-    const existingRegistration = await registrationModel.findOne({ email, phone });
+    const { fullName, email, phone, community, consent, gender, ageRange } = registrationData;
+    const existingRegistration = await registrationModel.findOne({ program: programId, email });
     if (existingRegistration) {
-      const err = new Error('Registration already exists for this programme');
+      const err = new Error('This email is already registered for this programme');
       err.status = 400;
       throw err;
     }
     if (
       typeof fullName !== 'string' || !fullName.trim() || typeof email !== 'string' || !email.trim() ||
-      typeof phone !== 'string' || !phone.trim() || typeof community !== 'string' || !community.trim() || consent !== true
+      typeof phone !== 'string' || !phone.trim() || typeof community !== 'string' || !community.trim() ||
+      typeof gender !== 'string' || !gender.trim() || typeof ageRange !== 'string' || !ageRange.trim() ||
+      consent !== true
     ) {
       const err = new Error('Please provide all required details and consent to be contacted');
       err.status = 400;
@@ -50,6 +52,8 @@ class ProgramRegistrationService {
       email,
       phone,
       community,
+      gender,
+      ageRange,
       consentAt: new Date(),
     });
   }
@@ -133,6 +137,30 @@ class ProgramRegistrationService {
         attended,
       },
     };
+  }
+
+  async deleteProgramParticipant (id) {
+    const registration = await registrationModel.deleteOne({ _id: id });
+    if(!registration) {
+      const err = new Error('Registration not found');
+      err.status = 404;
+      throw err;
+    }
+    return { message: 'Registration deleted successfully', id };
+  }
+
+  async updateProgramParticipant (id, updateData) {
+    const registration = await registrationModel.findByIdAndUpdate(
+      id,
+      updateData,
+      { new: true, runValidators: true },
+    );
+    if (!registration) {
+      const err = new Error('Registration not found');
+      err.status = 404;
+      throw err;
+    }
+    return registration.toJSON();
   }
 
   async setAttendance(registrationId, attended) {

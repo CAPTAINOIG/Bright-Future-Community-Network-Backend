@@ -1,9 +1,41 @@
+const cloudinary = require('../config/cloudinary');
 const projectModel = require("../models/projects.model");
 const activityModel = require("../models/activity.model");
 
 class ProjectService {
-  async createProject(projectData) {
+  async uploadToCloudinary(file) {
+    return new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        { folder: 'bfcn/projects' },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result.secure_url);
+        }
+      );
+      uploadStream.end(file.buffer);
+    });
+  }
+
+  async uploadImages(files = []) {
+    if (!files.length) return [];
+    return Promise.all(files.map((file) => this.uploadToCloudinary(file)));
+  }
+
+  parseExistingImages(value) {
+    if (!value) return [];
+    if (Array.isArray(value)) return value.filter(Boolean);
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async createProject(projectData, files = []) {
     const { title, description, status, progress, startDate, endDate, category, projectLead, budget, targetBeneficiaries } = projectData;
+
+    const images = await this.uploadImages(files);
 
     const project = await projectModel.create({
       title,
@@ -16,6 +48,7 @@ class ProjectService {
       projectLead,
       budget,
       targetBeneficiaries,
+      images,
     });
 
     await activityModel.create({
@@ -75,7 +108,7 @@ class ProjectService {
     return project.toJSON();
   }
 
-  async updateProject(id, updateData) {
+  async updateProject(id, updateData, files = []) {
     const project = await projectModel.findById(id);
     if (!project) {
       const err = new Error('Project not found');
@@ -83,13 +116,22 @@ class ProjectService {
       throw err;
     }
 
-    const { status, ...rest } = updateData;
+    const { status, existingImages, ...rest } = updateData;
+
+    const uploadedImages = await this.uploadImages(files);
 
     if (typeof status === 'string' && status.trim() !== '') {
       project.status = status;
     }
 
     Object.assign(project, rest);
+
+    if (existingImages !== undefined) {
+      project.images = [...this.parseExistingImages(existingImages), ...uploadedImages];
+    } else if (uploadedImages.length) {
+      project.images = [...project.images, ...uploadedImages];
+    }
+
     await project.save();
 
     await activityModel.create({

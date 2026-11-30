@@ -150,7 +150,7 @@ class ProgramService {
       err.status = 404;
       throw err;
     }
-    await programRegistrationModel.deleteMany({ program: id });
+    // await programRegistrationModel.deleteMany({ program: id });
     return { message: 'Program deleted successfully', id };
   }
 }

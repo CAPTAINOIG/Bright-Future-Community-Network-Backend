@@ -21,4 +21,14 @@ const updateAttendance = asyncHandler(async (req, res) => {
   return ResponseHandler.success(res, result, 'Attendance updated successfully');
 });
 
-module.exports = { registerForProgram, getAllProgramParticipant, getUserProgramRegistrations, updateAttendance };
+const deleteProgramParticipant = asyncHandler(async (req, res) => {
+  const result = await registrationService.deleteProgramParticipant(req.params.registrationId);
+  return ResponseHandler.success(res, result, 'Programme participant deleted successfully');
+});
+
+const updateProgramParticipant = asyncHandler(async (req, res) => {
+  const result = await registrationService.updateProgramParticipant(req.params.registrationId, req.body);
+  return ResponseHandler.success(res, result, 'Programme participant updated successfully');
+});
+
+module.exports = { registerForProgram, getAllProgramParticipant, getUserProgramRegistrations, updateAttendance, deleteProgramParticipant, updateProgramParticipant };

@@ -20,7 +20,6 @@ const programRegistrationSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       maxlength: 254,
-      unique: true,
       match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
     },
     phone: {
@@ -28,7 +27,11 @@ const programRegistrationSchema = new mongoose.Schema(
       required: true,
       trim: true,
       maxlength: 40,
-      unique: true,
+    },
+    ageRange: {
+      type: String,
+      required: true,
+      trim: true
     },
     community: {
       type: String,
@@ -39,6 +42,12 @@ const programRegistrationSchema = new mongoose.Schema(
     consentAt: {
       type: Date,
       required: true,
+    },
+    gender: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 10,
     },
     attended: {
       type: Boolean,
