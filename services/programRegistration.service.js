@@ -48,6 +48,7 @@ class ProgramRegistrationService {
 
     return registrationModel.create({
       program: programId,
+      programmeTitle: program.title,
       fullName,
       email,
       phone,
@@ -68,6 +69,7 @@ class ProgramRegistrationService {
       community,
       attended,
       isActive,
+      programmeTitle,
     } = query;
     const skip = (page - 1) * limit;
     const filter = {};
@@ -76,6 +78,7 @@ class ProgramRegistrationService {
       filter.$or = [
         { fullName: { $regex: search, $options: 'i' } },
         { community: { $regex: search, $options: 'i' } },
+        { programmeTitle: { $regex: search, $options: 'i' } },
         { attended: attended },
       ];
     }
@@ -92,6 +95,10 @@ class ProgramRegistrationService {
     }
     if (community) {
       filter.community = community;
+    }
+    if (programmeTitle && programmeTitle !== 'All') {
+      const safeTitle = String(programmeTitle).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.programmeTitle = { $regex: safeTitle, $options: 'i' };
     }
     if (attended) {
       filter.attended = attended;

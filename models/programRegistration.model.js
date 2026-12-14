@@ -8,6 +8,10 @@ const programRegistrationSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    programmeTitle: {
+      type: String,
+      required: true,
+    },
     fullName: {
       type: String,
       required: true,
